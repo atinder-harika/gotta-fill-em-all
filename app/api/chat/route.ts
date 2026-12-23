@@ -5,6 +5,7 @@ import { logger } from "@/lib/logger";
 import { validateWithSchema, chatRequestSchema } from "@/lib/validator";
 import { API_RESPONSE_TEMPLATE } from "@/lib/constants";
 import { isAppError } from "@/lib/errors";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { connectDB, Document } from "@/lib/db";
 
 // Ashly's personality system instruction
@@ -42,6 +43,7 @@ export async function POST(req: NextRequest) {
         { status: 401 }
       );
     }
+    checkRateLimit(userId);
 
     const body = await req.json();
     const validatedData = validateWithSchema(chatRequestSchema, body) as { 
