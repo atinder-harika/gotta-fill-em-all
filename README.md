@@ -8,9 +8,9 @@ A game-style Chrome extension that helps people get through confusing government
 
 [![CI](https://github.com/atinder-harika/gotta-fill-em-all/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/atinder-harika/gotta-fill-em-all/actions/workflows/ci.yml)
 
-[![Watch the demo](https://img.youtube.com/vi/HGkERr3WiFE/hqdefault.jpg)](https://www.youtube.com/watch?v=HGkERr3WiFE)
+[![Watch the demo](https://img.youtube.com/vi/4EboKpqfT3E/hqdefault.jpg)](https://youtu.be/4EboKpqfT3E)
 
-[Watch the demo on YouTube](https://www.youtube.com/watch?v=HGkERr3WiFE)
+[Watch the demo on YouTube](https://youtu.be/4EboKpqfT3E)
 
 ## Why
 
