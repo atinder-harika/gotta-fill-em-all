@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     try {
       await connectDB();
       const relevantDocs = await Document.find(
-        { $text: { $search: message }, archived: false },
+        { $text: { $search: message }, archived: false, "metadata.uploadedBy": userId },
         { score: { $meta: "textScore" } }
       )
         .sort({ score: { $meta: "textScore" } })

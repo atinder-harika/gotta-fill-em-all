@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     await connectDB();
 
     // Fetch all non-archived documents for this user
-    const documents = await Document.find({ archived: false })
+    const documents = await Document.find({ archived: false, "metadata.uploadedBy": userId })
       .sort({ createdAt: -1 })
       .exec();
 
@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     // Search for similar documents in MongoDB
     // Using text search as fallback for vector search
     const similarDocuments = await Document.find(
-      { $text: { $search: query }, archived: false },
+      { $text: { $search: query }, archived: false, "metadata.uploadedBy": userId },
       { score: { $meta: "textScore" } }
     )
       .sort({ score: { $meta: "textScore" } })

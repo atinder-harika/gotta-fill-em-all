@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx tsc --noEmit
+      # Same build as the Dockerfile. The values are placeholders, so nothing real is reachable.
+      - run: npm run build
+        env:
+          MONGODB_URI: mongodb://localhost:27017/ci
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2kuZXhhbXBsZS5jb20k
+          CLERK_SECRET_KEY: sk_test_placeholder
