@@ -5,6 +5,7 @@ import { logger } from "@/lib/logger";
 import { validateWithSchema, speakRequestSchema } from "@/lib/validator";
 import { API_RESPONSE_TEMPLATE } from "@/lib/constants";
 import { isAppError } from "@/lib/errors";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 // Voice ID mapping for different accents
 // Note: You'll need to configure these with actual ElevenLabs voice IDs
@@ -24,6 +25,7 @@ export async function POST(req: NextRequest) {
         { status: 401 }
       );
     }
+    checkRateLimit(userId);
 
     const body = await req.json();
     const { text, accent = "canadian" } = validateWithSchema(speakRequestSchema, body) as { 

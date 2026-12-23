@@ -6,6 +6,7 @@ import { logger } from "@/lib/logger";
 import { validateWithSchema, ragRequestSchema } from "@/lib/validator";
 import { API_RESPONSE_TEMPLATE } from "@/lib/constants";
 import { isAppError } from "@/lib/errors";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 // GET endpoint to list all documents
 export async function GET(req: NextRequest) {
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
         { status: 401 }
       );
     }
+    checkRateLimit(userId);
 
     const body = await req.json();
     const validatedBody = validateWithSchema(ragRequestSchema, body);
@@ -150,6 +152,7 @@ export async function PUT(req: NextRequest) {
         { status: 401 }
       );
     }
+    checkRateLimit(userId);
 
     const body = await req.json();
     const { content, filename } = body;

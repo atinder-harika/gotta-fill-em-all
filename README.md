@@ -46,6 +46,7 @@ flowchart LR
 - **A side panel, not a popup.** The companion stays open next to the form while you type.
 - **Repeat lookups skip the AI.** Embeddings are kept in memory for 24 hours, keyed on a hash of the whole text. The first version used only the first 100 characters, so two similar texts could share one result.
 - **You only see your own documents.** Every search is limited to the signed-in user. The hackathon version missed that.
+- **Each user has a limit.** 100 AI requests a minute and 1,000 an hour, so one account can't use up the Gemini quota.
 
 The reasons and trade-offs are in [NOTES.md](NOTES.md).
 

@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci --legacy-peer-deps
       - run: npx tsc --noEmit
+      - run: npx -y tsx@4 scripts/test-rate-limit.ts
       # Same build as the Dockerfile. The values are placeholders, so nothing real is reachable.
       - run: npm run build
         env:
