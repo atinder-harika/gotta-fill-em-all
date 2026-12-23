@@ -3,7 +3,7 @@ import { logger } from "./logger";
 import { DatabaseError } from "./errors";
 import { MONGODB_CONFIG } from "./constants";
 
-const MONGODB_URI = process.env.MONGODB_URI;
+const MONGODB_URI = process.env.MONGODB_URI ?? "";
 
 if (!MONGODB_URI) {
   throw new Error("MONGODB_URI is not defined in environment variables");
@@ -49,7 +49,7 @@ export async function connectDB() {
           cached.promise = null;
           throw new DatabaseError(`Failed to connect to MongoDB: ${error.message}`);
         }),
-      new Promise((_, reject) =>
+      new Promise<never>((_, reject) =>
         setTimeout(() => {
           console.error("[DB] MongoDB connection timeout after 8s");
           cached.promise = null;

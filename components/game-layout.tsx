@@ -37,7 +37,7 @@ export function GameLayout() {
   const [isTypewriting, setIsTypewriting] = useState(false)
   const chatRef = useRef<HTMLDivElement>(null)
   const recognitionRef = useRef<any>(null)
-  const typewriterTimeoutRef = useRef<NodeJS.Timeout>()
+  const typewriterTimeoutRef = useRef<NodeJS.Timeout>(undefined)
   const { xp, level, addXp, accent } = useGame()
 
   // Save scanned page to RAG database
