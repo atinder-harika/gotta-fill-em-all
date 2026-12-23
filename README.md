@@ -4,6 +4,10 @@ A game-style Chrome extension that helps people get through confusing government
 
 🏆 **Best Use of DigitalOcean at Hackville**
 
+> **Status:** hackathon prototype. It isn't hosted, so the video is the best way to see it.
+
+[![CI](https://github.com/atinder-harika/gotta-fill-em-all/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/atinder-harika/gotta-fill-em-all/actions/workflows/ci.yml)
+
 [![Watch the demo](https://img.youtube.com/vi/HGkERr3WiFE/hqdefault.jpg)](https://www.youtube.com/watch?v=HGkERr3WiFE)
 
 [Watch the demo on YouTube](https://www.youtube.com/watch?v=HGkERr3WiFE)
@@ -37,6 +41,14 @@ flowchart LR
 - **Extension:** Chrome Manifest V3 with a side panel
 - **Deployment:** Docker on a DigitalOcean Droplet
 
+## Engineering decisions
+
+- **A side panel, not a popup.** The companion stays open next to the form while you type.
+- **Repeat lookups skip the AI.** Embeddings are kept in memory for 24 hours, keyed on a hash of the whole text. The first version used only the first 100 characters, so two similar texts could share one result.
+- **You only see your own documents.** Every search is limited to the signed-in user. The hackathon version missed that.
+
+The reasons and trade-offs are in [NOTES.md](NOTES.md).
+
 ## Run it locally
 
 You need Node.js, a MongoDB database, and keys for Gemini, Clerk and ElevenLabs.
@@ -60,7 +72,6 @@ Built by Atinder Harika and Chahatbir Singh at Hackville, January 2026.
 
 ## Limitations and what I'd do next
 
-- This is a hackathon prototype, and it isn't hosted right now.
 - The side panel loads the app from `localhost:3000`, so it needs a hosted URL to work for other people.
 - The RAG step creates and stores embeddings, but retrieval uses MongoDB text search. The next step is real vector search.
 - It was built around one demo: a study permit form with sample documents.
