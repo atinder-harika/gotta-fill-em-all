@@ -20,5 +20,5 @@
 - **How:** the list and both searches now filter on the signed-in user. There's no automated test for this yet.
 
 ## DigitalOcean Droplet with Docker
-- **Why:** one small server, one command to deploy, and it fitted the hackathon's prize.
+- **How:** one small server and one deploy script.
 - **Trade-off:** it costs money every month, so it's switched off.
